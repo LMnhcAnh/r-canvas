@@ -9,7 +9,8 @@ const Login = () => {
 
   // Handle form submission for either creating or joining a room
   const handleSubmit = (mode) => {
-    if (roomId.trim()) { // Ensure roomId is not empty
+    if (roomId.trim()) {
+      // Ensure roomId is not empty
       const guestUser = {
         uid: "guest_" + Math.random().toString(36).substring(2, 10), // Random UID for guest user
         nickname: "Guest_" + roomId, // Assign a nickname based on the room ID
@@ -41,16 +42,36 @@ const Login = () => {
       <div className="login-box">
         {/* Step 1: Choose between creating or joining a room */}
         {step === "choice" && (
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "20px" }}>
-            <button className="login-btn" onClick={() => setStep("pick")}>Pick a Room</button>
-            <button className="login-btn" onClick={() => setStep("create")}>Create a Room</button>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              gap: "20px",
+            }}
+          >
+            <button className="login-btn" onClick={() => setStep("pick")}>
+              Pick a Room
+            </button>
+            <button className="login-btn" onClick={() => setStep("create")}>
+              Create a Room
+            </button>
           </div>
         )}
 
         {/* Step 2: Either pick a room or create a room */}
         {(step === "pick" || step === "create") && (
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "20px" }}>
-            <h2>{step === "pick" ? "Enter Room ID to Join" : "Enter New Room ID"}</h2>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              gap: "20px",
+            }}
+          >
+            <h2>
+              {step === "pick" ? "Enter Room ID to Join" : "Enter New Room ID"}
+            </h2>
             <input
               className="login-input"
               value={roomId}
@@ -60,7 +81,9 @@ const Login = () => {
             <button className="login-btn" onClick={() => handleSubmit(step)}>
               {step === "pick" ? "Join Room" : "Create Room"}
             </button>
-            <button className="login-btn" onClick={() => setStep("choice")}>Back</button>
+            <button className="login-btn" onClick={() => setStep("choice")}>
+              Back
+            </button>
           </div>
         )}
       </div>
@@ -68,4 +91,4 @@ const Login = () => {
   );
 };
 
-export default Login;
+// export default Login;
